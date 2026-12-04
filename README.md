@@ -1,26 +1,33 @@
 # 911: Every Second Matters
 
-This project includes two ways to play the emergency call scenarios:
+A fictional emergency call simulator with a console version and an optional browser interface.
 
-## Browser interface
+## Which version to present
 
-Run the Python server:
+Present `main.py` for the console-app rubric. It uses `print()` and `input()` and contains the playable scenarios, branching choices, scoring, history, and operator statistics. The browser interface is an optional extra; it does not replace the console submission.
 
-```text
-python3 server.py
-```
+## Requirements
 
-Then open [http://localhost:8000](http://localhost:8000). The browser interface is served by Python and uses ordinary HTML forms and CSS. It does not use JavaScript. Keep the server running while playing.
+- Python 3 (`python3` on macOS or Linux; `py` or `python` on Windows)
+- No third-party packages are needed.
 
-The browser version uses Python's built-in HTTP server modules. Its interactive layout is not a console-only project, so use `main.py` for the rubric's console-app requirement.
+The console version uses only built-in Python features and has no import statements. The optional browser version uses Python's standard-library HTTP server and HTML form handling.
 
-## Console version
+## Run the console version
 
 ```text
 python3 main.py
 ```
 
-The console version uses `print()` and `input()` for its menu, stories, choices, and status display.
+Completed-call history is written to `call_history.txt` beside `main.py`. The game reads it next time it starts, so history and statistics persist between runs on the same computer.
+
+## Run the optional browser version
+
+```text
+python3 server.py
+```
+
+Then open [http://localhost:8000](http://localhost:8000) and leave the server running while you play. The browser UI uses HTML forms and CSS generated/served by Python; it has no JavaScript.
 
 ## Calls
 
@@ -30,19 +37,25 @@ The console version uses `print()` and `input()` for its menu, stories, choices,
 4. The Party Call
 5. The Crying House
 
-## Project files
+## Files
 
-- `server.py` serves the browser interface and handles its form submissions in Python.
-- `web/style.css` styles the browser pages.
-- `main.py` is the console version.
-- `scenarios.py` contains scenario reference data and image mappings.
-- `functions.py` contains helper-function examples.
+- `main.py` is the standalone, rubric-focused console game. It contains the gameplay helpers and scenario branches so the console version needs no imports.
+- `server.py` serves the optional browser interface and handles form submissions.
+- `web/style.css` styles the browser interface.
+- `scenarios.py` is supplementary scenario and image reference data. `main.py` does not import it because imports are prohibited by the console assignment.
+- `functions.py` contains standalone examples of reusable helper functions. The console game has its own versions so it remains import-free.
 - `assets/images/` contains the supplied title and scenario pictures.
-- `assets/fonts/` contains supplied font files.
-- `outputs/911_Every_Second_Matters_Project_Report.pdf` contains the project report.
-- `call_history.txt` is created after a call is completed and stores call outcomes.
+- `assets/fonts/` contains the supplied font files.
+- `outputs/911_Every_Second_Matters_Project_Report.pdf` is the project report. It is three A4 pages.
+- `voice_script_dispatcher_officer.txt` contains dispatcher and officer lines for voice recording.
+- `call_history.txt` is created after a call is completed.
 
-No additional software needs to be installed.
+## Known limitations
+
+- The console version displays the story and choices as text; it does not show the images as a graphical interface.
+- The browser and console interfaces are separate implementations, so later scenario edits need to be kept in sync.
+- Call history is plain text stored locally on the computer running the game. It is not shared between devices.
+- The scenarios are fictional and are not a substitute for emergency-dispatcher training.
 
 ## Source language mix
 
@@ -51,4 +64,8 @@ Measured by source-file bytes, excluding images, fonts, the report, README, and 
 - Python: 76.2% (`main.py`, `server.py`, `scenarios.py`, `functions.py`)
 - CSS: 23.8% (`web/style.css`)
 - JavaScript: 0%
-- HTML files: 0% (the Python server writes the page markup in its responses)
+- Separate HTML files: 0% (the Python server generates page markup)
+
+## Team
+
+Add the three team members' names here before submission. Their names were not included in the project files available for this update.
