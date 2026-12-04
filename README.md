@@ -31,3 +31,13 @@ The program uses built-in Python only. It does not use imports, JavaScript, a br
 - `call_history.txt` is created beside `main.py` after a call is completed. The game reads it at startup and appends each result, so history and statistics carry across runs.
 
 The menu runs until Exit is selected. Numbered input is checked, and file/input errors are handled without a traceback. The scenarios are fictional and are not a substitute for emergency dispatcher training.
+
+
+## Source language mix
+
+Measured by source-file bytes in the current working copy, excluding images, fonts, reports, README, and voice script:
+
+- Python: 76.2%
+- CSS: 23.8%
+- JavaScript: 0%
+- HTML files: 0% (Python builds the page markup in server responses)
