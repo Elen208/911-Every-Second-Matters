@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d13">
+  <title>911: Every Second Matters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IM+Fell+DW+Pica:ital@0;1&family=Libre+Baskerville:wght@400;700&family=Oswald:wght@400;500;600&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=8">
+</head>
+<body>
+  <main class="app-shell">
+    <section id="title-screen" class="screen title-screen is-active" aria-label="Title screen">
+      <picture class="title-art">
+        <img id="title-image" alt="Emergency dispatcher at a console, with a police car in the rain">
+      </picture>
+      <div class="title-vignette"></div>
+      <nav class="title-menu" aria-label="Main menu">
+        <button id="start-button" class="menu-choice">Start</button>
+        <button id="continue-button" class="menu-choice" disabled>Continue</button>
+        <button id="levels-button" class="menu-choice">Levels</button>
+        <button id="sound-button" class="menu-choice sound-choice" aria-pressed="false" aria-label="Sound off. No audio files are present.">Sound <span id="sound-state">Off</span></button>
+        <button id="how-button" class="menu-choice">How to play</button>
+      </nav>
+    </section>
+
+    <section id="levels-screen" class="screen levels-screen" aria-labelledby="levels-heading" aria-hidden="true">
+      <div class="screen-vignette"></div>
+      <header class="screen-header">
+        <h1 id="levels-heading">Levels</h1>
+        <button class="quiet-choice" data-screen="title-screen">Back</button>
+      </header>
+      <div id="level-list" class="level-list" aria-label="Choose a level"></div>
+    </section>
+
+    <section id="help-screen" class="screen help-screen" aria-labelledby="help-heading" aria-hidden="true">
+      <div class="screen-vignette"></div>
+      <article class="help-copy">
+        <header class="screen-header">
+          <h1 id="help-heading">How to play</h1>
+          <button class="quiet-choice" data-screen="title-screen">Back</button>
+        </header>
+        <p>Read each call as it arrives. Press Enter to finish revealing the current passage. When the choices appear, pick one with 1, 2, or 3.</p>
+        <p>Your decisions change the caller’s safety, the response delay, the information collected, and the ending. A Best or Partial ending unlocks the next level. A Bad ending means you need to retry.</p>
+        <p>Continue opens the first unlocked level you have not passed. Your progress and sound setting stay saved in this browser.</p>
+        <p>The Sound setting is remembered. This project has no audio files, so it plays no sounds.</p>
+        <div class="reset-area">
+          <button id="reset-progress" class="quiet-choice reset-choice">Reset progress</button>
+          <div id="reset-confirm" class="reset-confirm hidden" role="group" aria-label="Confirm reset progress">
+            <span>Clear saved level progress?</span>
+            <button id="confirm-reset" class="quiet-choice reset-danger">Reset</button>
+            <button id="cancel-reset" class="quiet-choice">Cancel</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="scenario-screen" class="screen scenario-screen" aria-label="Current call" aria-hidden="true">
+      <img id="level-image" class="level-image" alt="">
+      <div class="level-vignette"></div>
+      <div id="light-flicker" class="light-flicker" aria-hidden="true"></div>
+      <div class="film-grain" aria-hidden="true"></div>
+      <div class="level-topline"><time id="call-time"></time><span id="line-status">LINE OPEN</span></div>
+      <article class="narration-panel">
+        <div id="speaker-name" class="speaker-name"></div>
+        <div id="dialogue-lines" class="dialogue-lines" aria-live="polite"></div>
+        <div class="response-label">YOUR RESPONSE</div>
+        <div id="decision-prompt" class="decision-prompt hidden"></div>
+        <div id="choice-list" class="choice-list"></div>
+        <div id="choice-result" class="choice-result hidden" aria-live="polite"></div>
+        <button id="advance-button" class="advance-button hidden">Continue</button>
+      </article>
+    </section>
+
+    <section id="ending-screen" class="screen ending-screen" aria-labelledby="ending-title" aria-hidden="true">
+      <img id="ending-image" class="level-image ending-image" alt="">
+      <div class="ending-vignette"></div>
+      <article class="ending-copy">
+        <div id="ending-quality" class="ending-quality"></div>
+        <h1 id="ending-title"></h1>
+        <p id="ending-result"></p>
+        <div class="ending-score"><span>Score</span><b id="ending-score"></b></div>
+        <div class="ending-actions">
+          <button id="next-level" class="ending-button hidden">Next level</button>
+          <button id="retry-level" class="ending-button">Retry</button>
+        </div>
+      </article>
+    </section>
+  </main>
+  <script src="app.js?v=9"></script>
+</body>
+</html>
