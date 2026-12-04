@@ -1,16 +1,26 @@
 # 911: Every Second Matters
 
-A console-based emergency call simulator written in Python. The operator reads each call update, presses Enter to reveal its response options, then chooses with 1, 2, or 3. Choices affect caller safety, delay, information, trust, score, and ending.
+This project includes two ways to play the emergency call scenarios:
 
-## Run
+## Browser interface
 
-From this project folder, enter:
+Run the Python server:
+
+```text
+python3 server.py
+```
+
+Then open [http://localhost:8000](http://localhost:8000). The browser interface is served by Python and uses ordinary HTML forms and CSS. It does not use JavaScript. Keep the server running while playing.
+
+The browser version uses Python's built-in HTTP server modules. Its interactive layout is not a console-only project, so use `main.py` for the rubric's console-app requirement.
+
+## Console version
 
 ```text
 python3 main.py
 ```
 
-The program uses built-in Python only. It does not use imports, JavaScript, a browser interface, or GUI libraries.
+The console version uses `print()` and `input()` for its menu, stories, choices, and status display.
 
 ## Calls
 
@@ -20,24 +30,25 @@ The program uses built-in Python only. It does not use imports, JavaScript, a br
 4. The Party Call
 5. The Crying House
 
-## Files
+## Project files
 
-- `main.py` contains the playable console interface, branching scenarios, scoring, menu, and statistics.
-- `scenarios.py` contains scenario reference data and image mapping.
-- `functions.py` contains beginner-level helper function examples.
-- `assets/images/` contains the supplied title and scenario pictures. The console displays call narration as text; it cannot place photographs behind text.
-- `assets/fonts/` contains the supplied font files for reference.
+- `server.py` serves the browser interface and handles its form submissions in Python.
+- `web/style.css` styles the browser pages.
+- `main.py` is the console version.
+- `scenarios.py` contains scenario reference data and image mappings.
+- `functions.py` contains helper-function examples.
+- `assets/images/` contains the supplied title and scenario pictures.
+- `assets/fonts/` contains supplied font files.
 - `outputs/911_Every_Second_Matters_Project_Report.pdf` contains the project report.
-- `call_history.txt` is created beside `main.py` after a call is completed. The game reads it at startup and appends each result, so history and statistics carry across runs.
+- `call_history.txt` is created after a call is completed and stores call outcomes.
 
-The menu runs until Exit is selected. Numbered input is checked, and file/input errors are handled without a traceback. The scenarios are fictional and are not a substitute for emergency dispatcher training.
-
+No additional software needs to be installed.
 
 ## Source language mix
 
-Measured by source-file bytes in the current working copy, excluding images, fonts, reports, README, and voice script:
+Measured by source-file bytes, excluding images, fonts, the report, README, and voice script:
 
-- Python: 76.2%
-- CSS: 23.8%
+- Python: 76.2% (`main.py`, `server.py`, `scenarios.py`, `functions.py`)
+- CSS: 23.8% (`web/style.css`)
 - JavaScript: 0%
-- HTML files: 0% (Python builds the page markup in server responses)
+- HTML files: 0% (the Python server writes the page markup in its responses)

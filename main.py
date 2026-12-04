@@ -1,3 +1,5 @@
+"""911 Every Second Matters. Run with: python3 main.py"""
+
 history = []
 stats = {"points": 0, "completed": 0, "successes": 0, "mistakes": 0}
 
@@ -42,6 +44,18 @@ def save_history(record):
         print("Call finished, but its result could not be saved to call_history.txt.")
 
 
+def rule(char="─", width=68):
+    print(char * width)
+
+
+def call_header(title, call_time):
+    """Draw a small dispatch-console header with built-in print statements."""
+    print("\n" + "═" * 68)
+    print("911 DISPATCH  |  LIVE CALL                                  " + call_time)
+    print("CALLER ON LINE  •  " + title.upper())
+    print("═" * 68)
+
+
 def pause(message):
     try:
         input(message)
@@ -50,11 +64,15 @@ def pause(message):
         raise SystemExit
 
 
-def choose(prompt, choices):
-    pause("\nPress Enter when you are ready to respond... ")
-    print("\n" + prompt)
+def choose(prompt, choices, pause_before=True):
+    if pause_before:
+        pause("\n[Story update received] Press Enter to respond... ")
+    rule()
+    print("YOUR RESPONSE")
+    print(prompt)
+    rule()
     for number in range(len(choices)):
-        print(str(number + 1) + ". " + choices[number])
+        print("  " + str(number + 1) + "   " + choices[number])
     answer = read_choice()
     while answer not in [str(number + 1) for number in range(len(choices))]:
         print("Enter a number from 1 to " + str(len(choices)) + ".")
@@ -78,7 +96,24 @@ def consequence(text, points, state, danger=0, delay=0, info=0, trust=0, evidenc
     state["info"] += info
     state["trust"] += trust
     state["evidence"] += evidence
-    print("[" + str(points) + " points | danger " + str(state["danger"]) + " | delay " + str(state["delay"]) + " | info " + str(state["info"]) + "]")
+    if state["danger"] >= 5:
+        safety = "CRITICAL"
+    elif state["danger"] >= 2:
+        safety = "AT RISK"
+    else:
+        safety = "UNCERTAIN"
+    if state["info"] >= 4:
+        information = "STRONG"
+    elif state["info"] >= 2:
+        information = "PARTIAL"
+    else:
+        information = "LIMITED"
+    print("\nINCIDENT STATUS")
+    print("  Caller safety       " + safety)
+    print("  Response delay      " + str(state["delay"]) + " min")
+    print("  Information gathered " + information)
+    print("  Caller trust        " + str(state["trust"]))
+    rule("·")
 
 
 def resolve(title, ending, state, success, mistake=False, bonus=0):
@@ -98,17 +133,18 @@ def resolve(title, ending, state, success, mistake=False, bonus=0):
     }
     history.append(record)
     save_history(record)
-    print("\n" + "=" * 58)
-    print("ENDING: " + ending)
+    print("\n" + "═" * 68)
+    print("CALL ENDED  |  " + ending)
     print("Scenario score: " + str(state["points"]) + " (bonus " + str(bonus) + ")")
-    print("Danger " + str(state["danger"]) + " | Delay " + str(state["delay"]) + " | Information " + str(state["info"]) + " | Trust " + str(state["trust"]))
-    print("=" * 58)
+    print("Caller safety: " + ("critical" if state["danger"] >= 5 else "at risk" if state["danger"] >= 2 else "uncertain"))
+    print("═" * 68)
     pause("Press Enter to return to the shift... ")
 
 
 def silent_emergency():
     title = "Silent Emergency"
     state = {"points": 0, "danger": 0, "delay": 0, "info": 0, "trust": 0, "evidence": 0}
+    call_header(title, "02:14 AM")
     print("INCOMING CALL — 02:14 — Maple Court Apartments. Three floors, 24 units, unit unknown.")
     print('Dispatcher: “911. What is your emergency?” Nothing. Then fast, close breathing. Three soft knocks.')
     choice = choose("The knocks might be a signal or the phone against a wall. What do you do?", ["Whisper calmly: ‘If you need help, knock once for yes.’", "Mute your mic, keep listening, and dispatch to the phone location now.", "Keep asking in a normal voice what is happening."])
@@ -156,6 +192,7 @@ def silent_emergency():
 def balcony():
     title = "Trapped on the Balcony"
     state = {"points": 0, "danger": 0, "delay": 0, "info": 0, "trust": 0, "evidence": 0}
+    call_header(title, "05:40 PM")
     print("INCOMING CALL — 17:40 — heavy rain. 12 Linden Street, Apt 3B. Units ETA five minutes.")
     print("Daniel, age 10, whispers: ‘There are men in my house. I’m on the balcony.’ Drawers and glass break inside.")
     print("Mrs. Anna calls softly from the neighboring balcony: ‘Daniel? Come to my apartment!’ The balconies have a wet railing and a gap.")
@@ -215,6 +252,7 @@ def balcony():
 def confession():
     title = "The Confession"
     state = {"points": 0, "danger": 0, "delay": 0, "info": 0, "trust": 0, "evidence": 0}
+    call_header(title, "01:36 AM")
     print("INCOMING CALL — 01:36 — prepaid mobile, no location data. Caller: ‘Tell a girl's parents I'm sorry. Her name was Emily. She isn't coming home.’")
     print("He says he killed Emily, hid her, and wants to end his life. Wind moves through a broken space; water drips; metal shifts against concrete.")
     choice = choose("How do you begin?", ["Ask directly whether he plans to kill himself tonight and whether he has something with him.", "Acknowledge his pain and let him talk before harder questions.", "Promise his message will reach her parents if he gives Emily's location."])
@@ -259,6 +297,7 @@ def confession():
 def party_call():
     title = "The Party Call"
     state = {"points": 0, "danger": 0, "delay": 0, "info": 0, "trust": 0, "evidence": 0}
+    call_header(title, "12:42 AM")
     print("INCOMING CALL — 00:42 Saturday — anonymous, Orchard Lane area; two units free and one priority call pending.")
     print("Caller panics: ‘Something terrible is happening at a party! I did something stupid. They mocked me. I wanted to show them. Help my friends.’ A car door shuts; call drops.")
     choice = choose("How do you respond to the disconnected call?", ["Treat it as serious; send both units and make one calm callback.", "Wait until one unit frees up for a welfare check.", "Call repeatedly and demand his name before sending anyone."])
@@ -303,6 +342,7 @@ def party_call():
 def crying_house():
     title = "The Crying House"
     state = {"points": 0, "danger": 0, "delay": 0, "info": 0, "trust": 0, "evidence": 0}
+    call_header(title, "11:48 PM")
     print("INCOMING CALL — 23:48 — 43 Cedar Lane, a vacant house. Mrs. Margarita entered after seeing an upstairs light and hearing a child cry.")
     print("She found toys but no child. The crying stopped, then started again. Units ETA six minutes.")
     choice = choose("A child may be hurt, and she is alone inside.", ["Tell her to leave now and wait outside in the light.", "Ask her to follow the sound and report its location without touching anything.", "Tell her to search the room and closet carefully."])
@@ -375,8 +415,9 @@ def show_statistics():
 
 def instructions():
     print("\nSHIFT GUIDE")
-    print("Choose numbered decisions. Listen for what the caller knows and what is uncertain.")
-    print("Points and incident variables are shown after decisions. Your choices determine the ending.")
+    print("Each call arrives as a short story update. Press Enter to reveal its response choices.")
+    print("Choose 1, 2, or 3. Caller safety, response delay, information, and trust change as you act.")
+    print("Your score appears when the call ends. Your decisions shape the ending.")
     print("The game is a Python console program. The supplied photographs remain in assets/images but are not drawn in the terminal.")
     print("Fictional training-style scenarios only; this game is not emergency dispatcher training.")
     pause("Press Enter to return...")
@@ -384,7 +425,8 @@ def instructions():
 
 def start_shift():
     while True:
-        call = choose("SELECT A CALL", ["Silent Emergency", "Trapped on the Balcony", "The Confession", "The Party Call", "The Crying House", "Return to main menu"])
+        print("\nSELECT A CALL")
+        call = choose("Choose a call to answer.", ["Silent Emergency", "Trapped on the Balcony", "The Confession", "The Party Call", "The Crying House", "Return to main menu"], False)
         if call == 1:
             silent_emergency()
         elif call == 2:
@@ -402,10 +444,12 @@ def start_shift():
 def main():
     running = True
     while running:
-        print("\n======================================")
-        print("    911 EVERY SECOND MATTERS")
-        print("======================================")
-        choice = choose("MAIN MENU", ["Start New Shift", "View Call History", "View Operator Statistics", "Instructions", "Exit"])
+        print("\n" + "═" * 48)
+        print("                       911")
+        print("              EVERY SECOND MATTERS")
+        print("          EMERGENCY DISPATCH CONSOLE")
+        print("═" * 48)
+        choice = choose("MAIN MENU", ["Start New Shift", "View Call History", "View Operator Statistics", "Instructions", "Exit"], False)
         if choice == 1:
             start_shift()
         elif choice == 2:
